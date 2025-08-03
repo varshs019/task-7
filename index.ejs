@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= title %></title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h1 class="header-title">
+                        <i class="fas fa-tasks"></i>
+                        Todo List Manager
+                    </h1>
+                    <p class="header-subtitle">Stay organized and productive</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Todo Creation Box -->
+            <div class="row justify-content-center mb-4">
+                <div class="col-lg-8">
+                    <div class="card todo-creation-card">
+                        <div class="card-body">
+                            <h5 class="card-title mb-3">
+                                <i class="fas fa-plus-circle"></i>
+                                Add New Todo
+                            </h5>
+                            <form id="todoForm">
+                                <div class="row g-3">
+                                    <div class="col-md-6">
+                                        <input type="text" 
+                                               class="form-control" 
+                                               id="todoText" 
+                                               placeholder="Enter your todo..."
+                                               required>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <select class="form-select" id="todoPriority">
+                                            <option value="low">Low Priority</option>
+                                            <option value="medium" selected>Medium Priority</option>
+                                            <option value="high">High Priority</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-3">
+                                        <button type="submit" class="btn btn-primary w-100">
+                                            <i class="fas fa-plus"></i>
+                                            Add Todo
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Options -->
+            <div class="row justify-content-center mb-4">
+                <div class="col-lg-8">
+                    <div class="card filter-card">
+                        <div class="card-body">
+                            <h6 class="card-title mb-3">
+                                <i class="fas fa-filter"></i>
+                                Filter by Priority
+                            </h6>
+                            <div class="btn-group w-100" role="group">
+                                <input type="radio" class="btn-check" name="filter" id="filterAll" value="all" <%= currentFilter === 'all' ? 'checked' : '' %>>
+                                <label class="btn btn-outline-secondary" for="filterAll">All</label>
+
+                                <input type="radio" class="btn-check" name="filter" id="filterHigh" value="high" <%= currentFilter === 'high' ? 'checked' : '' %>>
+                                <label class="btn btn-outline-danger" for="filterHigh">High</label>
+
+                                <input type="radio" class="btn-check" name="filter" id="filterMedium" value="medium" <%= currentFilter === 'medium' ? 'checked' : '' %>>
+                                <label class="btn btn-outline-warning" for="filterMedium">Medium</label>
+
+                                <input type="radio" class="btn-check" name="filter" id="filterLow" value="low" <%= currentFilter === 'low' ? 'checked' : '' %>>
+                                <label class="btn btn-outline-success" for="filterLow">Low</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Todo List -->
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card todo-list-card">
+                        <div class="card-header">
+                            <h5 class="mb-0">
+                                <i class="fas fa-list"></i>
+                                Your Todos
+                                <span class="badge bg-primary ms-2"><%= todos.length %></span>
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <% if (todos.length === 0) { %>
+                                <div class="text-center py-5">
+                                    <i class="fas fa-clipboard-list fa-3x text-muted mb-3"></i>
+                                    <h5 class="text-muted">No todos found</h5>
+                                    <p class="text-muted">Add your first todo to get started!</p>
+                                </div>
+                            <% } else { %>
+                                <div id="todoList">
+                                    <% todos.forEach(function(todo) { %>
+                                        <div class="todo-item <%= todo.completed ? 'completed' : '' %>" data-id="<%= todo.id %>">
+                                            <div class="todo-content">
+                                                <div class="todo-checkbox">
+                                                    <input type="checkbox" 
+                                                           class="form-check-input todo-complete" 
+                                                           <%= todo.completed ? 'checked' : '' %>
+                                                           data-id="<%= todo.id %>">
+                                                </div>
+                                                <div class="todo-text-container">
+                                                    <span class="todo-text" data-id="<%= todo.id %>"><%= todo.text %></span>
+                                                    <input type="text" 
+                                                           class="form-control todo-edit-input d-none" 
+                                                           value="<%= todo.text %>"
+                                                           data-id="<%= todo.id %>">
+                                                </div>
+                                                <div class="todo-priority">
+                                                    <span class="badge priority-<%= todo.priority %>">
+                                                        <%= todo.priority.charAt(0).toUpperCase() + todo.priority.slice(1) %>
+                                                    </span>
+                                                </div>
+                                                <div class="todo-actions">
+                                                    <button class="btn btn-sm btn-outline-primary edit-btn" data-id="<%= todo.id %>">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline-danger delete-btn" data-id="<%= todo.id %>">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    <% }); %>
+                                </div>
+                            <% } %>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center">
+                    <p class="footer-text">
+                        <i class="fas fa-heart text-danger"></i>
+                        Made with EJS & Express.js
+                        <i class="fas fa-code"></i>
+                    </p>
+                    <p class="footer-copyright">
+                        © 2025 Todo List Manager. Stay productive!
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Alert Modal -->
+    <div class="modal fade" id="alertModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="alertModalTitle">Alert</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <p id="alertModalMessage"></p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/script.js"></script>
+</body>
+</html>
