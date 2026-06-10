@@ -1,3 +1,5 @@
+Todo List Web Application
+
 A full-stack task management application built using Node.js, Express.js, EJS, Bootstrap 5, and RESTful APIs. The application supports CRUD operations, priority-based task management, responsive design, and dynamic server-side rendering.
 
 A dynamic and responsive Todo List web application built with **EJS (Embedded JavaScript)**, **Express.js**, and **Bootstrap 5**.
